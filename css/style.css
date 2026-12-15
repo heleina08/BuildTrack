@@ -1719,12 +1719,12 @@ a.btn {
 /* BuildTrack logo */
 .hero-logo {
   display: block;
-  width: 100%;
-  max-width: 420px;
+  /* centred, as wide as the panel allows, never taller than 45% of the screen */
+  width: min(100%, 560px, calc(45vh * 1.76));
   height: auto;
-  margin-bottom: 1.6rem;
-  border-radius: 14px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  margin: 0 auto 1.6rem;
+  box-shadow: none;
+  filter: none;
 }
 nav b.brand {
   display: block;
@@ -1745,7 +1745,7 @@ nav b.brand img {
     display: none;
   }
   .hero-logo {
-    max-width: 260px;
+    width: min(100%, 360px, calc(30vh * 1.76));
     margin-bottom: 1rem;
   }
 }
