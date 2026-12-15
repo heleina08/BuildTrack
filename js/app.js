@@ -1,4 +1,3 @@
-/* Sample data and the first pages. This is still pretend data, it resets when you refresh. */
 const ROLES = {
   admin: "Company Administrator",
   pm: "Project Manager",
@@ -140,7 +139,7 @@ function draw() {
 }
 const tbl = (h, rows) =>
   `<div class="wrap"><table><thead><tr>${h.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.length ? rows.join("") : `<tr><td colspan="${h.length}">No records match. Clear the search or filter.</td></tr>`}</tbody></table></div>`;
-// ---- filters shared by every page ----
+
 const FIL = { proj: "", type: "", cond: "", from: "", to: "" };
 const resetFil = () => (FIL.proj = FIL.type = FIL.cond = FIL.from = FIL.to = "");
 let lastFilPage = "";
@@ -399,7 +398,6 @@ $("out").onclick = () => {
   $("login").style.display = "grid";
 };
 
-/* Roles, tasks, the other modules, the grouped menu and the visual effects. */
 D.tasks = [];
 D.purch = [];
 D.incidents.forEach((i) => {
@@ -433,7 +431,7 @@ const btn = (a, t) =>
   `<button class="btn sm" data-a="${esc(a)}">${t}</button> `;
 const btnD = (a, t) =>
   `<button class="btn sm danger" data-a="${esc(a)}">${t}</button> `;
-// the admin can delete any announcement, a project manager only their own
+
 const canDelAnn = (r) =>
   !!me && (me.role == "admin" || (me.role == "pm" && !!r.byEmail && r.byEmail == me.email));
 const AREA = ["msg", "note", "desc", "scope", "details", "description"];
@@ -596,10 +594,10 @@ draw = function () {
 };
 const NA = { ...NAVS },
   ALL = Object.keys(ROLES);
-// who a task can be for: every role, or all roles at once
+
 const TASK_WHO = [["all", "All roles"], ...Object.entries(ROLES)];
 const whoLabel = (w) => (w == "all" ? "All roles" : ROLES[w] || w);
-// can this person see (and work on) this task? The project manager and admin see all of them.
+
 const taskSeen = (t) =>
   ["admin", "pm"].includes(me.role) ||
   ((t.who == me.role || t.who == "all") && (!t.assignee || t.assignee == me.uid));
@@ -903,7 +901,7 @@ const G = {
       ],
       con: ["Work accomplishment", "Delay", "Problem encountered"],
     },
-    taskAny: true, // the Task list also offers "General (no specific task)"
+    taskAny: true, 
     f: [PP, ["task", "Task being done", "K"], TT, ["note", "Details"]],
     st: "Submitted",
     act: [[["pm"], "Reviewed", "Mark reviewed"]],
@@ -1068,9 +1066,7 @@ const G = {
     ],
   },
 };
-// The ledger is never typed in. It is built from Expenses and Billing every time it is read,
-// so it can never disagree with them. Project billing is money coming in, contractor billing
-// and expenses are money going out.
+
 const SETTLED = ["Approved", "Paid"];
 const settledSum = (type) =>
   D.g.ledger
@@ -1551,7 +1547,7 @@ const todo = () =>
       "site reports to review",
     ],
   ].filter((x) => x && x[1]);
-let ACT = null; // activity saved in Supabase, filled in by features.js
+let ACT = null; 
 const actRows = () =>
   ACT
     ? ACT.map((a) => [
@@ -1836,7 +1832,6 @@ draw = function () {
   }
 };
 
-/* Show password button and the Users page. */
 const card = document.querySelector(".card");
 const eye = (i) => {
   const w = document.createElement("div");
@@ -1856,7 +1851,7 @@ const eye = (i) => {
   w.append(i, b);
 };
 eye($("p"));
-// Accounts live in Supabase. features.js fills ACCOUNTS from the profiles table.
+
 let ACCOUNTS = null;
 const accRows = () => ACCOUNTS || [];
 const statusLabel = (a) =>
@@ -1891,7 +1886,7 @@ VIEWS.users = () => {
   );
 };
 
-/* My profile: picture and password. */
+
 NAVS.profile = ["My profile", ALL];
 IC.profile = ic(
   '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M14 9h4M14 13h4M6 17c.5-2 5.5-2 6 0"/>',
@@ -1902,7 +1897,7 @@ const ini = (u) =>
     .map((w) => w[0])
     .join("")
     .slice(0, 2);
-let PW = null; // the new password, while we wait for the emailed code
+let PW = null; 
 const pwForm = () =>
   PW
     ? fm(
@@ -1975,7 +1970,7 @@ A.pwd = async (_, v) => {
       "New password needs 12 or more characters with upper and lower case letters, a number and a symbol.",
     );
   if (n !== v.n2) return bad("The new passwords do not match.");
-  // check the current password first, then let Supabase save the new one
+
   const check = await sb.auth.signInWithPassword({
     email: me.email,
     password: v.cur,
@@ -2012,7 +2007,7 @@ draw = function () {
   document.querySelectorAll("#view input[type=password]").forEach(eye);
 };
 
-/* Row details, the Word viewer and the Excel export. */
+
 const XL =
   "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",
   MM =
@@ -2055,7 +2050,7 @@ const mimeOf = (n) =>
     docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   })[String(n).split(".").pop().toLowerCase()] || "application/octet-stream";
-// keep the real file in Supabase Storage so everyone allowed can open it later
+
 async function uploadFile(r, file) {
   if (typeof sb === "undefined" || !sb || !me) return;
   const path =
@@ -2200,7 +2195,7 @@ const showSheet = async (blob, el) => {
     el.textContent = "This Excel file could not be opened.";
   }
 };
-// view a stored document and offer the download
+
 const previewDoc = async (r, el) => {
   const nm = fileInfo(r).name;
   el.innerHTML = '<p class="note">Loading file...</p>';
@@ -2456,7 +2451,6 @@ draw = function () {
     lib(XL, () => window.XLSX).catch(() => 0);
 };
 
-/* Separate Excel reports. */
 const smx = (a, f) => a.filter(f).reduce((s, x) => s + x.amount, 0);
 const shx = (r, w) => {
   const s = XLSX.utils.aoa_to_sheet(r);
@@ -2641,7 +2635,7 @@ VIEWS.analytics = () =>
       : "") + o();
 });
 
-/* Stock in and stock out. */
+
 const vm2 = VIEWS.materials;
 VIEWS.materials = () =>
   (can2("matEdit")
@@ -2720,7 +2714,6 @@ A.mv = (_, v) => {
   draw();
 };
 
-/* Ask before signing out. */
 (() => {
   document.body.insertAdjacentHTML(
     "beforeend",
