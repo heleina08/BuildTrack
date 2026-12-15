@@ -80,7 +80,7 @@ function draw() {
     resetFil();
   }
   $("nav").innerHTML =
-    '<b><span class="logo">B</span>Build<i>Track</i></b>' +
+    '<b class="brand"><img src="assets/logo.jpg" alt="BuildTrack" /></b>' +
     Object.keys(NAVS)
       .filter(can)
       .map(
@@ -1744,7 +1744,7 @@ const buildNav = () => {
   const it = (k) =>
     `<button data-p="${k}" class="${k == page ? "on" : ""}">${IC[k]}${NAVS[k][0]}</button>`;
   let h =
-    `<b><span class="logo">B</span>Build<i>Track</i></b>` +
+    `<b class="brand"><img src="assets/logo.jpg" alt="BuildTrack" /></b>` +
     it("dash") +
     it("role") +
     it("profile");

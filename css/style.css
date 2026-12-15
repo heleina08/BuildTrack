@@ -1714,3 +1714,38 @@ a.btn {
   background: var(--bad);
   color: #fff;
 }
+
+
+/* BuildTrack logo */
+.hero-logo {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-bottom: 1.6rem;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+nav b.brand {
+  display: block;
+  padding: 0 0 1.2rem;
+}
+nav b.brand img {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  margin: 0 auto;
+  background: #000;
+  border-radius: 10px;
+  box-shadow: 0 0 18px rgba(255, 200, 0, 0.25);
+}
+@media (max-width: 760px) {
+  nav b.brand {
+    display: none;
+  }
+  .hero-logo {
+    max-width: 260px;
+    margin-bottom: 1rem;
+  }
+}
