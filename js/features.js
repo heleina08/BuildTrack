@@ -555,29 +555,6 @@ A.pwdx = () => {
   draw();
 };
 
-// ---------- data map: what each table is for and who can see it ----------
-
-const DATA_MAP = [
-  ["auth.users", "Sign in: email, password and the approved role.", "profiles, project_members, records (owner), activity_log", "System only. The admin approves new accounts."],
-  ["profiles", "Who each person is: name, email, role and status. Created automatically when someone signs up.", "auth.users (one to one)", "Admin: everyone. Project manager and Site Engineer: people on their projects. Everyone else: only themselves. Read only."],
-  ["projects", "Every construction project.", "project_members, project_budgets, records", "Admin and Accountant: all. Others: assigned projects. Admin creates and deletes, admin and Project Manager update."],
-  ["project_members", "Which person works on which project. This is what gives a new user access.", "auth.users, projects", "Admin: all, and the only one who can change it. Project Manager and Site Engineer: their teammates. Others: their own rows."],
-  ["project_budgets", "Budget of each project.", "projects", "Everyone on the project except the Contractor. Only the admin changes it."],
-  ["records", "Tasks, materials, equipment, expenses, purchases, incidents, schedules, reports, logs, billing, ledger, documents, announcements, assignments and contractors.", "projects, auth.users (owner)", "By module and role, see the table above. Tasks can be given to one person. Admin deletes any record, a Project Manager deletes their own announcements."],
-  ["activity_log", "Audit trail of what each person did.", "auth.users", "Admin: all. Everyone else: their own entries."],
-  ["password_history", "Stops an old password being used again.", "auth.users", "No one directly. Only the password check function reads it."],
-  ["documents (storage)", "Uploaded files for the Documents page.", "records (docs), auth.users (folder per person)", "Signed-in users read. Each person uploads into their own folder."],
-];
-const matrixBefore = VIEWS.matrix;
-VIEWS.matrix = () =>
-  matrixBefore() +
-  '<div class="panel" style="margin-top:1rem"><h3>Data map</h3><p class="note">Every table, what it is for, what it is linked to and who can open it.</p>' +
-  tbl(
-    ["Table", "Purpose", "Linked to", "Who can access it"],
-    DATA_MAP.map((r) => `<tr>${r.map((c, i) => `<td>${i ? "" : "<b>"}${esc(c)}${i ? "" : "</b>"}</td>`).join("")}</tr>`),
-  ) +
-  "</div>";
-
 // ---------- wiring after every draw ----------
 
 const drawBeforeFeatures = draw;
