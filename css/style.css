@@ -1726,6 +1726,22 @@ a.btn {
   box-shadow: none;
   filter: none;
 }
+/* sign-in panel: everything on the left is centred, top to bottom and side to side */
+.hero {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.hero svg {
+  display: block;
+  width: min(100%, 440px, calc(32vh * 1.74));
+  height: auto;
+  margin: 0 auto 1.4rem;
+}
+.hero p {
+  margin: 0 auto;
+  max-width: min(34ch, 100%);
+}
 nav b.brand {
   display: block;
   padding: 0 0 1.2rem;
